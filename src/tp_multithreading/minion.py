@@ -1,4 +1,4 @@
-from tp_multithreading.manager import QueueClient
+from tp_multithreading import QueueClient
 
 
 class Minion(QueueClient):

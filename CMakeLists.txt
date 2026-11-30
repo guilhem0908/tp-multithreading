@@ -30,7 +30,7 @@ FetchContent_MakeAvailable(json cpr eigen)
 
 find_package(OpenMP COMPONENTS CXX)
 
-add_executable(low_level src/low_level.cpp)
+add_executable(low_level low_level.cpp)
 target_link_libraries(low_level PRIVATE nlohmann_json::nlohmann_json cpr::cpr
                                         Eigen3::Eigen)
 if(OpenMP_CXX_FOUND)

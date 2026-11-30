@@ -21,7 +21,7 @@ jobs:
         run: uv run pre-commit run -a
 
       - name: Run tests
-        run: uv run python -m unittest
+        run: uv run python -m unittest tp_multithreading.test_task -v
 
   cpp:
     runs-on: ubuntu-latest
@@ -38,4 +38,4 @@ jobs:
         run: cmake -B build -S . -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel
 
       - name: Run C++ integration test
-        run: uv run python -m unittest tests/test_low_level.py -v
+        run: uv run python -m unittest tp_multithreading.test_task.TestLowLevel -v

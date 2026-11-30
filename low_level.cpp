@@ -17,9 +17,25 @@ public:
   Eigen::VectorXd x;
   double time;
 
-  Task(int id = 0, int s = 0)
-      : identifier(id), size(s), a(s, s), b(s), x(s), time(0.0) {
-    x.setZero();
+  explicit Task(int size)
+      : identifier(0), size(size), a(Eigen::MatrixXd::Random(size, size)),
+        b(Eigen::VectorXd::Random(size)), x(Eigen::VectorXd::Zero(size)),
+        time(0.0) {}
+
+  explicit Task(const nlohmann::json &j)
+      : identifier(j.at("identifier").get<int>()),
+        size(j.at("size").get<int>()), a(size, size), b(size), x(size),
+        time(j.at("time").get<double>()) {
+    const auto &mat = j.at("a");
+    const auto &vec_b = j.at("b");
+    const auto &vec_x = j.at("x");
+    for (int i = 0; i < size; ++i) {
+      for (int k = 0; k < size; ++k) {
+        a(i, k) = mat.at(i).at(k).get<double>();
+      }
+      b(i) = vec_b.at(i).get<double>();
+      x(i) = vec_x.at(i).get<double>();
+    }
   }
 
   void work() {
@@ -50,22 +66,6 @@ public:
         {"x", std::move(vec_x)},    {"time", time},
     };
   }
-
-  static Task from_json(const nlohmann::json &j) {
-    Task task(j.at("identifier").get<int>(), j.at("size").get<int>());
-    task.time = j.at("time").get<double>();
-    const auto &mat = j.at("a");
-    const auto &vec_b = j.at("b");
-    const auto &vec_x = j.at("x");
-    for (int i = 0; i < task.size; ++i) {
-      for (int k = 0; k < task.size; ++k) {
-        task.a(i, k) = mat.at(i).at(k).get<double>();
-      }
-      task.b(i) = vec_b.at(i).get<double>();
-      task.x(i) = vec_x.at(i).get<double>();
-    }
-    return task;
-  }
 };
 
 int main(int argc, char *argv[]) {
@@ -84,7 +84,7 @@ int main(int argc, char *argv[]) {
       break;
     }
 
-    Task task = Task::from_json(data);
+    Task task(data);
     std::cout << "Traitement de la tâche " << task.identifier << " (taille "
               << task.size << ")" << std::endl;
     task.work();

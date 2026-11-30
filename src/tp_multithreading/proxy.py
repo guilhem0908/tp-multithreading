@@ -1,7 +1,7 @@
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from tp_multithreading.manager import AUTHKEY, HOST, PORT, QueueClient
+from tp_multithreading import AUTHKEY, HOST, PORT, QueueClient
 from tp_multithreading.task import Task
 
 PROXY_HOST = "127.0.0.1"

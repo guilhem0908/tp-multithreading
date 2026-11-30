@@ -2,7 +2,7 @@ import time
 
 import numpy as np
 
-from tp_multithreading.manager import QueueClient
+from tp_multithreading import QueueClient
 from tp_multithreading.task import Task
 
 
