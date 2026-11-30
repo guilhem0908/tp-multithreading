@@ -30,6 +30,12 @@ class QueueClient:
         self.task_queue = self.manager.get_task_queue()
         self.result_queue = self.manager.get_result_queue()
 
+    def get_task_queue(self):
+        return self.task_queue
+
+    def get_result_queue(self):
+        return self.result_queue
+
 
 if __name__ == "__main__":
     manager = QueueManager(address=(HOST, PORT), authkey=AUTHKEY)
