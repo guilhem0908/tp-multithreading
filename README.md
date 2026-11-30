@@ -24,11 +24,11 @@ Terminal 2 et 3 pour deux minions Python :
 
     uv run python -m tp_multithreading.minion
 
-Terminal 4 pour le boss (ou directement Boss().run(6, 1500) pour fixer le nombre et la taille) :
+Terminal 4 pour le boss :
 
     uv run python -m tp_multithreading.boss
 
-Sur 6 tâches de taille 1500 avec 2 minions en parallèle, chaque tâche met entre 1.703s et 2.880s et le tout se termine en 7.190s (au lieu d'environ 12.6s si tout était fait à la suite).
+Sur les 10 tâches de taille aléatoire (entre 492 et 2867) avec 2 minions en parallèle, le tout se termine en 11.235s au lieu d'environ 20.2s en cumulé, et on voit que les tâches ne reviennent pas dans l'ordre.
 
 ![Résultats TP2](images/tp2_results.png)
 
@@ -59,8 +59,8 @@ Ensuite on lance dans 4 terminaux le manager, le proxy, le minion C++ et le boss
 
 Sur Windows l'exécutable s'appelle ./build/low_level.exe.
 
-En relançant les mêmes 6 tâches de taille 1500 sur un minion C++, le calcul pur dans Eigen prend entre 0.086s et 0.105s par tâche, soit environ 20 fois plus vite que NumPy en Python.
-Par contre le temps total mesuré par le boss est de 17.881s parce que convertir et envoyer des matrices 1500x1500 en JSON sur HTTP prend beaucoup plus de temps que le calcul lui-même.
+Sur 10 tâches de taille aléatoire (entre 358 et 2545) avec un minion C++, le calcul pur dans Eigen ne prend que 0.031s à 0.339s par tâche (1.600s au total pour les 10 calculs), soit environ 10 fois plus vite que NumPy en Python sur les grosses matrices.
+Par contre le temps total mesuré par le boss est de 47.092s parce que convertir et envoyer ces matrices en JSON sur HTTP prend beaucoup plus de temps que le calcul lui-même.
 
 ![Résultats TP4](images/tp4_results.gif)
 
